@@ -57,12 +57,14 @@
         <div id="meetings-notice" class="notice" role="status">Loading meeting dates&hellip;</div>
 
         <div class="table-wrap">
-          <table>
+          <!-- The roles look redundant, but phones restack this table with CSS and some
+               browsers stop announcing it as a table without them. -->
+          <table class="meetings-table" role="table">
             <caption class="visually-hidden">Upcoming MACTE meetings</caption>
-            <thead>
-              <tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Location</th><th scope="col">Focus</th></tr>
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Time</th><th scope="col" role="columnheader">Location</th><th scope="col" role="columnheader">Focus</th></tr>
             </thead>
-            <tbody id="meetings-table-body">
+            <tbody id="meetings-table-body" role="rowgroup">
             </tbody>
           </table>
         </div>

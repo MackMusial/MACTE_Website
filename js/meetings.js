@@ -17,8 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
       tbody.innerHTML = "";
       rows.forEach(([date, time, location, focus]) => {
         const tr = document.createElement("tr");
+        // Keeps the row and its cells announced as a table when phones restack them.
+        tr.setAttribute("role", "row");
         [date, time, location, focus].forEach((value) => {
           const td = document.createElement("td");
+          td.setAttribute("role", "cell");
           td.textContent = (value || "").trim();
           tr.appendChild(td);
         });

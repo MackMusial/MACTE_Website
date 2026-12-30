@@ -589,8 +589,8 @@ textarea { resize: vertical; min-height: 140px; }
     background: var(--color-primary);
     flex-direction: column;
     align-items: flex-start;
-    padding: 1rem 1.5rem 1.5rem;
-    gap: 0.85rem;
+    padding: 0.5rem 1.5rem 1.25rem;
+    gap: 0;
     box-shadow: var(--shadow-md);
     /* Closed: invisible and out of the tab order, but still able to fade. */
     visibility: hidden;
@@ -602,12 +602,161 @@ textarea { resize: vertical; min-height: 140px; }
     opacity: 1;
     transition: opacity var(--dur) ease, visibility 0s;
   }
-  .nav-cta { margin-top: 0.25rem; }
+  /* Menu rows are full-width and tall enough to tap comfortably. */
+  .nav-links li { width: 100%; }
+  .nav-links a { display: flex; align-items: center; min-height: 44px; border-bottom: 0; }
+  .nav-links a[aria-current="page"]:not(.nav-cta) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  .nav-links .nav-cta { display: inline-flex; margin-top: 0.5rem; padding-inline: 1rem; }
 }
 
-@media (max-width: 720px) {
-  .footer-grid { grid-template-columns: 1fr; }
-  .callout { flex-direction: column; align-items: flex-start; }
+/* ---------- Phones ----------
+   Desktop spacing stacked into one column makes for a lot of scrolling, so
+   phones get tighter padding, and sets of cards become one divided list
+   instead of a tower of separate boxes. Screen only, so that printing on
+   narrow paper keeps the full layout. */
+@media screen and (max-width: 720px) {
+  body { font-size: 1rem; line-height: 1.55; }
+  .container { padding-inline: 1.25rem; }
+  h1 { font-size: clamp(1.65rem, 1.2rem + 2vw, 1.9rem); }
+  h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; }
+  p { margin-bottom: 0.75rem; }
+  .eyebrow { font-size: 0.75rem; margin-bottom: 0.25rem; }
+
+  .btn { padding: 0.6rem 1.1rem; min-height: 44px; }
+  .btn-sm { padding: 0.5rem 0.9rem; }
+
+  /* Header */
+  .nav-bar { padding: 0.4rem 1.25rem; }
+  .nav-links { padding-inline: 1.25rem; }
+  .brand-logo { height: 36px; }
+  .brand-text .acronym { font-size: 1.2rem; }
+
+  /* Heroes */
+  .hero { padding: 2rem 0; }
+  .hero .container { gap: 1.5rem; }
+  .hero p.lead { font-size: 1rem; }
+  .hero-actions { gap: 0.6rem; margin-top: 1.1rem; }
+  .hero-actions .btn { flex: 1 1 auto; padding-inline: 0.6rem; text-align: center; white-space: nowrap; }
+  .hero-card { padding: 1rem; }
+  .hero-card h2 { font-size: 1.15rem; }
+  .hero-card li { font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.4rem; }
+  .hero-card-footer { margin-top: 0.75rem; }
+  .page-hero { padding: 1.5rem 0; }
+
+  /* Sections */
+  .section { padding: 2rem 0; }
+  .section-header { margin-bottom: 1rem; }
+  .two-col { gap: 1.5rem; }
+  .section :is(ul, ol):not([class]) { padding-left: 1.25rem; margin: 0 0 0.75rem; }
+  .affiliate-badge { margin-top: 1.25rem; padding-top: 1rem; }
+  .affiliate-badge img { height: 40px; }
+  .affiliate-badge a { flex-shrink: 0; } /* or the logo gets squeezed */
+
+  /* Cards: a set of cards shares one box, with a rule between entries. */
+  .card { padding: 1rem; }
+  .card h3 { margin-bottom: 0.25rem; }
+  .card :is(p, li) { font-size: 0.95rem; line-height: 1.5; }
+  .card p { margin-bottom: 0.4rem; }
+  .card > :is(p, ul, .btn):last-child { margin-bottom: 0; }
+  .card p + .btn { margin-top: 0.35rem; }
+  .card-logo { height: 32px; margin-bottom: 0.5rem; }
+  .card-grid { grid-template-columns: 1fr; gap: 0; }
+  .card-grid:not(:empty) {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .card-grid > .card { background: none; border: 0; border-radius: 0; padding: 0.85rem 1rem; }
+  .card-grid > .card + .card { border-top: 1px solid var(--color-border); }
+  .card-grid > .card:has(a):hover { box-shadow: none; transform: none; }
+
+  /* Officers: photo beside the name, like a roster. */
+  .board-card {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 0.9rem;
+    align-items: start;
+  }
+  .board-card > :first-child { grid-row: 1 / span 2; align-self: center; }
+  .board-card h3 { margin-bottom: 0.1rem; }
+  .board-card p { line-height: 1.4; }
+  .board-photo,
+  .board-avatar { width: 64px; height: 64px; margin-bottom: 0; }
+  .board-avatar { font-size: 1.25rem; }
+
+  /* Tables */
+  th, td { padding: 0.55rem 0.65rem; font-size: 0.9rem; line-height: 1.4; }
+  th { font-size: 0.72rem; letter-spacing: 0.02em; }
+
+  /* Meetings: four columns don't fit, so each row stacks into one entry. */
+  .meetings-table,
+  .meetings-table tbody { display: block; }
+  .meetings-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .meetings-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25rem;
+    padding: 0.75rem 1rem;
+  }
+  /* Nothing to list yet, or the sheet didn't load: the notice says so. */
+  .meetings-table:not(:has(td)) { display: none; }
+  .meetings-table tbody tr + tr { border-top: 1px solid var(--color-border); }
+  .meetings-table tbody tr td { background: none; border: 0; padding: 0; }
+  .meetings-table td:nth-child(-n+2) { font-weight: 600; color: var(--color-accent-text); }
+  .meetings-table td:nth-child(2):not(:empty)::before { content: "\00b7\00a0"; }
+  .meetings-table td:nth-child(n+3) { flex-basis: 100%; }
+  .meetings-table td:nth-child(3) { order: 2; color: var(--color-text-muted); }
+  .meetings-table td:nth-child(4) { order: 1; font-size: 1rem; font-weight: 600; }
+
+  /* Documents */
+  .doc-list { gap: 0.5rem; }
+  .doc-list li { padding: 0.65rem 0.65rem 0.65rem 1rem; gap: 0.75rem; }
+  .doc-list .doc-name { line-height: 1.35; }
+  .doc-download { padding: 0.5rem 0.9rem; }
+
+  /* Callouts and notices */
+  .callout { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.25rem; }
+  .callout .btn { text-align: center; }
+  .table-wrap + .callout { margin-top: 1.25rem; }
+  .notice { padding: 0.75rem 1rem; margin-bottom: 1.25rem; }
+
+  /* Forms */
+  form { gap: 0.8rem; }
+  .form-row { gap: 0.3rem; }
+  input, select { min-height: 44px; }
+  textarea { min-height: 120px; }
+
+  /* Policy pages */
+  .prose h2 { font-size: 1.25rem; margin-top: 1.5rem; }
+  .prose li { margin-bottom: 0.35rem; }
+
+  /* Footer: link groups sit side by side, and the social links share a line. */
+  .site-footer { padding: 1.75rem 0 1.25rem; }
+  .footer-grid { grid-template-columns: auto auto; justify-content: space-between; gap: 1rem 0.75rem; margin-bottom: 0.75rem; }
+  .footer-grid > :is(:first-child, :last-child) { grid-column: 1 / -1; }
+  .footer-grid p { font-size: 0.85rem; margin-bottom: 0; }
+  .footer-logo { margin-bottom: 0.6rem; }
+  .footer-heading { margin-bottom: 0.1rem; }
+  .footer-grid ul { gap: 0; font-size: 0.85rem; white-space: nowrap; }
+  .footer-grid li a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-grid > :last-child,
+  .footer-grid > :last-child ul { display: flex; align-items: center; column-gap: 1.25rem; }
+  .footer-grid > :last-child .footer-heading { margin-bottom: 0; }
+  .footer-bottom { padding-top: 0.9rem; align-items: center; }
+  .footer-legal a { display: inline-block; padding-block: 0.4rem; }
 }
 
 /* ==========================================================================
